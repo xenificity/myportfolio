@@ -385,12 +385,13 @@ figure.fig figcaption b { color: var(--ink); }
 .press-note { margin-top: 16px; color: var(--ink-2); font-size: 15px; }
 
 /* ---------- News ---------- */
-.news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1000px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .news-grid { grid-template-columns: 1fr; } }
 .news-card { text-decoration: none; }
 .news-card:hover { color: inherit; border-color: var(--ink); }
 .news-card .outlet { display: flex; justify-content: space-between; gap: 10px; }
-.news-card h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; }
+.news-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.3vw, 28px); line-height: 1.12; }
 .news-card p { color: var(--ink-2); font-size: 15px; }
 .news-card .read { margin-top: auto; font-size: 14px; font-weight: 600; }
 .updates { margin-top: 48px; }

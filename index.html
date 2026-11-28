@@ -27,14 +27,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="assets/css/site.css?v=2026-11-03b">
+<link rel="stylesheet" href="assets/css/site.css?v=2026-11-28">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://ajay-kumar.com/",
-  "dateModified": "2026-11-03T12:00:00-06:00",
+  "dateModified": "2026-11-28T12:00:00-06:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://ajay-kumar.com/#ajay",
@@ -176,7 +176,7 @@
         <span class="label">By the numbers</span>
         <div class="stats">
           <div class="stat"><b>2×</b><span>speedup over greedy scheduling, GPU variant calling</span></div>
-          <div class="stat"><b>72<small>%</small></b><span>less energy on a CPU-GPU cluster, neuroimaging</span></div>
+          <div class="stat"><b>75<small>%</small></b><span>less energy on a CPU-GPU cluster, neuroimaging</span></div>
           <div class="stat"><b>5</b><span>peer-reviewed papers, 2 as first author</span></div>
           <div class="stat"><b>100<small>+</small></b><span>scientists trained in ML and genomics</span></div>
         </div>
@@ -252,7 +252,7 @@
         <div>
           <h3>Graduate Research &amp; Teaching Assistant<small>Scalable Data Science Lab, University of Missouri · advisor Dr. Praveen Rao</small></h3>
           <ul>
-            <li>First author, IEEE IISWC 2026: evaluated the DeepPrep neuroimaging pipeline on 6 public datasets and 4 cluster configurations on NSF FABRIC. A CPU-GPU cluster cut energy by about 72% and power by about 74% compared with a high-core CPU cluster.</li>
+            <li>First author, IEEE IISWC 2026: evaluated the DeepPrep neuroimaging pipeline on 6 public datasets and 4 cluster configurations on NSF FABRIC. A CPU-GPU cluster cut average energy by 74.7%, power by 72.8% and cost by 31.4% compared with a high-core CPU cluster.</li>
             <li>First author, ACM BCB Companion 2025: combined ML runtime prediction with job-shop scheduling for human-genome pipelines on GPU machines, for an average 2× speedup over a greedy approach and 1.6× over a dynamic approach.</li>
             <li>Helped build VariantKG: 1,508 human genome sequences turned into about 4 billion RDF statements, with graph machine learning on top (Frontiers in Big Data, 2025).</li>
             <li>Built and deployed the G2PDeep-v2 web platform for multi-omics phenotype prediction, used by about 120 researchers since 2023.</li>
@@ -346,8 +346,8 @@
         <figure class="fig">
           <span class="label">Fig. 2 · Neuroimaging preprocessing, relative energy</span>
           <div class="bar-row"><span>High-core CPU cluster</span><div class="bar" style="width:100%"></div><span>1.0</span></div>
-          <div class="bar-row"><span>CPU-GPU cluster</span><div class="bar hot" style="width:28%"></div><b>0.28</b></div>
-          <figcaption><b>Energy use</b> running DeepPrep on six public datasets and four cluster configurations on NSF FABRIC: about 72% less energy and 74% less power on average. IEEE IISWC 2026.</figcaption>
+          <div class="bar-row"><span>CPU-GPU cluster</span><div class="bar hot" style="width:25%"></div><b>0.25</b></div>
+          <figcaption><b>Energy use</b> running DeepPrep on six public datasets and four cluster configurations on NSF FABRIC: 74.7% less energy, 72.8% less power and 31.4% lower cost on average. IEEE IISWC 2026.</figcaption>
         </figure>
       </div>
     </div>
@@ -370,7 +370,7 @@
           <p class="authors"><b>A. Kumar</b>, V. Omelyusik, S. Nair, P. Rao</p>
           <p class="venue">IEEE International Symposium on Workload Characterization (IISWC), Boulder, CO, 2026</p>
           <div class="meta"><span class="first">First author</span><span>Conference</span><span>NSF OAC-2417875</span></div>
-          <details><summary>Abstract</summary><p>We evaluate DeepPrep, a GPU-accelerated neuroimaging preprocessing pipeline, on six public datasets and four cluster configurations across makespan, power, energy, carbon and cost. The best configuration depends on the structural-to-functional scan size ratio; a CPU-GPU cluster cut energy by about 72% and power by 74% versus a high-core CPU cluster. We give a procedure for picking the cluster for a chosen target metric. Reproducibility artifact: <a href="https://github.com/xenificity/DeepNeuroBench" target="_blank" rel="noopener">DeepNeuroBench on GitHub</a>.</p></details>
+          <details><summary>Abstract</summary><p>We evaluate DeepPrep, a GPU-accelerated neuroimaging preprocessing pipeline, on six public datasets and four cluster configurations across makespan, power, energy, carbon and cost. The best configuration depends on the structural-to-functional scan size ratio; a CPU-GPU cluster cut average energy by 74.7%, power by 72.8% and execution cost by 31.4% versus a high-core CPU cluster. We give a procedure for picking the cluster for a chosen target metric. Reproducibility artifact: <a href="https://github.com/xenificity/DeepNeuroBench" target="_blank" rel="noopener">DeepNeuroBench on GitHub</a>.</p></details>
         </div>
       </li>
       <li class="pub" data-tags="first conference">
@@ -429,6 +429,30 @@
       </li>
     </ol>
 
+    <!-- Patents -->
+    <div class="section-head reveal" style="margin-top:64px">
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:40px">Patents &amp; invention disclosures</h2>
+      <p>From my research internship at Siemens Technology. Assigned to Siemens.</p>
+    </div>
+    <ol class="pubs patents reveal">
+      <li class="pub">
+        <div>
+          <h3>Self-Improving Validation of Multi-Stage Generative Pipelines by Automatic Discovery, Proposal, Gated Selection and Qualified Promotion of Validation Checks</h3>
+          <p class="authors"><b>A. Kumar</b> and Siemens Technology co-inventors</p>
+          <p class="venue">US provisional patent application, filed October 23, 2026</p>
+          <div class="meta"><span class="first">Co-inventor</span><span>Patent pending</span></div>
+        </div>
+      </li>
+      <li class="pub">
+        <div>
+          <h3>Verification of Measurement Conventions in Technical Knowledge Extracted by Generative Models, Based on Quantity Role, Record-Level Physical Plausibility and a Source Convention Profile</h3>
+          <p class="authors"><b>A. Kumar</b> and Siemens Technology co-inventors</p>
+          <p class="venue">Invention disclosure, filed September 29, 2026</p>
+          <div class="meta"><span class="first">Co-inventor</span><span>Invention disclosure</span></div>
+        </div>
+      </li>
+    </ol>
+
     <!-- Talks -->
     <div class="section-head reveal" style="margin-top:64px">
       <h2 style="font-family:var(--serif);font-weight:400;font-size:40px">Talks &amp; workshops</h2>
@@ -442,7 +466,7 @@
         </article>
         <article class="talk">
           <span class="yr">2026</span>
-          <div><span class="kind">Invited talk</span><h3>My Siemens research internship</h3><p>EECS Graduate Student Association, University of Missouri · October 23, 2026</p></div>
+          <div><span class="kind">Invited talk</span><h3>My agentic AI research internship at Siemens</h3><p>EECS GSA Graduate Launch, University of Missouri · October 23, 2026 · certificate of appreciation</p></div>
         </article>
         <article class="talk">
           <span class="yr">2026</span>
@@ -519,7 +543,7 @@
       <article class="card proj reveal" data-tags="research oss">
         <div class="top"><span class="kind">Benchmark · IEEE IISWC 2026</span><span class="yr">2025–26</span></div>
         <h3>DeepNeuroBench</h3>
-        <p>Runs the DeepPrep neuroimaging pipeline on six datasets and four cluster configurations and measures makespan, power, energy, carbon and cost. A CPU-GPU cluster cut energy by about 72% over a high-core CPU cluster.</p>
+        <p>Runs the DeepPrep neuroimaging pipeline on six datasets and four cluster configurations and measures makespan, power, energy, carbon and cost. A CPU-GPU cluster cut energy by about 75% over a high-core CPU cluster.</p>
         <div class="links"><a href="https://github.com/xenificity/DeepNeuroBench" target="_blank" rel="noopener">GitHub artifact</a></div>
       </article>
 
@@ -575,8 +599,8 @@
       <article class="card proj reveal" data-tags="apps oss">
         <div class="top"><span class="kind">iOS · App Store</span><span class="yr">2026</span></div>
         <h3>CoMo Events</h3>
-        <p>Every public event in Columbia, MO on one map, fed by a Python aggregator that rebuilds the feed on a schedule with GitHub Actions. Free, open source.</p>
-        <div class="links"><a href="https://apps.apple.com/us/app/como-events/id6824363992" target="_blank" rel="noopener">App Store</a><a href="https://comoevent.com" target="_blank" rel="noopener">comoevent.com</a><a href="https://github.com/xenificity/comoevents" target="_blank" rel="noopener">GitHub</a></div>
+        <p>Every public event in Columbia, MO on one map, built on weekends with Parth Jahagirdar and Anand Addepalli. Events from 500+ venues, refreshed every 2 hours. 200+ people use it on iPhone and 3,000+ on the web. Featured by KOMU 8 in November 2026.</p>
+        <div class="links"><a href="https://apps.apple.com/us/app/como-events/id6824363992" target="_blank" rel="noopener">App Store</a><a href="https://comoevent.com" target="_blank" rel="noopener">comoevent.com</a><a href="https://www.komu.com/news/columbia/mizzou-graduate-students-launch-app-to-map-events-in-columbia/article_4483bb6a-b109-4b44-a332-63f836fac563.html" target="_blank" rel="noopener">KOMU 8 story</a></div>
       </article>
 
       <article class="card proj reveal" data-tags="apps">
@@ -667,9 +691,15 @@
   <div class="wrap">
     <div class="section-head reveal">
       <h2>In the news</h2>
-      <p>Coverage from Mizzou Engineering, followed by a running log of updates.</p>
+      <p>Coverage from KOMU 8 and Mizzou Engineering, followed by a running log of updates.</p>
     </div>
     <div class="news-grid">
+      <a class="card news-card reveal" href="https://www.komu.com/news/columbia/mizzou-graduate-students-launch-app-to-map-events-in-columbia/article_4483bb6a-b109-4b44-a332-63f836fac563.html" target="_blank" rel="noopener">
+        <div class="outlet"><span class="label">KOMU 8 News</span><span class="label">Nov 22, 2026</span></div>
+        <h3>Mizzou graduate students launch app to map events in Columbia</h3>
+        <p>KOMU 8 covered CoMo Events, the free app that Parth Jahagirdar, Anand Addepalli and I built to put every public event in Columbia on one map.</p>
+        <span class="read">Read the story →</span>
+      </a>
       <a class="card news-card reveal" href="https://engineering.missouri.edu/2026/computer-science-students-take-on-neuroscience/" target="_blank" rel="noopener">
         <div class="outlet"><span class="label">Mizzou Engineering</span><span class="label">Feb 16, 2026</span></div>
         <h3>Computer science students take on neuroscience</h3>
@@ -686,10 +716,13 @@
 
     <div class="updates reveal">
       <span class="label">Updates</span>
+      <div class="update"><span class="when">Nov 2026</span><p><b>KOMU 8 featured CoMo Events</b>, now used by 200+ people on iPhone and 3,000+ on the web.</p></div>
+      <div class="update"><span class="when">Nov 2026</span><p><b>IISWC 2026 paper published</b> on <a href="https://doi.org/10.1109/IISWC71020.2026.00042" target="_blank" rel="noopener">IEEE Xplore</a>.</p></div>
       <div class="update"><span class="when">Nov 2026</span><p><b>Joined the CGO 2027 Artifact Evaluation Committee.</b></p></div>
       <div class="update"><span class="when">Oct 2026</span><p><b>Presented a poster</b> at the University of Missouri Research and Creative Activities Forum.</p></div>
-      <div class="update"><span class="when">Oct 2026</span><p><b>US provisional patent application</b> filed as co-inventor, from my work at Siemens.</p></div>
-      <div class="update"><span class="when">Oct 2026</span><p><b>Invited talk</b> on my Siemens internship for the EECS Graduate Student Association.</p></div>
+      <div class="update"><span class="when">Oct 2026</span><p><b>US provisional patent application</b> filed as co-inventor on self-improving validation of generative AI pipelines, from my work at Siemens.</p></div>
+      <div class="update"><span class="when">Sep 2026</span><p><b>Invention disclosure</b> filed at Siemens on verifying measurement conventions in knowledge extracted by generative models.</p></div>
+      <div class="update"><span class="when">Oct 2026</span><p><b>Invited talk</b> on my Siemens internship at the EECS GSA Graduate Launch, with a certificate of appreciation.</p></div>
       <div class="update"><span class="when">Oct 2026</span><p><b>Operation Fit</b>, my first iOS app, went live on the App Store. StackDrop and CoMo Events followed.</p></div>
       <div class="update"><span class="when">Sep 2026</span><p><b>Presented</b> at IEEE IISWC 2026 in Boulder, supported by an IISWC travel award.</p></div>
       <div class="update"><span class="when">Aug 2026</span><p><b>Co-organized and taught</b> the NSF workshop "Scientific Workflows for Brain and Behavioral Research", with 81 registrants.</p></div>
@@ -802,6 +835,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-<script src="assets/js/site.js?v=2026-11-03" defer></script>
+<script src="assets/js/site.js?v=2026-11-28" defer></script>
 </body>
 </html>
