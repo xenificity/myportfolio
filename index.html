@@ -6,8 +6,7 @@
 <title>Ajay Kumar | Computer Scientist, University of Missouri</title>
 <meta name="description" content="Ajay Kumar is a computer scientist and Ph.D. candidate at the University of Missouri working on distributed systems, LLM evaluation and scientific computing. Research intern at Siemens Technology.">
 <link rel="canonical" href="https://ajay-kumar.com/">
-<meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECEAF1">
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ajay Kumar | Computer Scientist">
@@ -25,16 +24,16 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="assets/css/site.css?v=2026-11-28">
+<link rel="stylesheet" href="assets/css/site.css?v=2026-11-28-v3">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://ajay-kumar.com/",
-  "dateModified": "2026-11-28T12:00:00-06:00",
+  "dateModified": "2026-11-28T18:00:00-06:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://ajay-kumar.com/#ajay",
@@ -68,121 +67,67 @@
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>ajay-kumar.com</a>
-    <nav id="nav-links" class="nav-links" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#service">Service</a>
-      <a href="#news">News</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn cv-link" href="assets/files/AjayKumar_CV.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>CV
-      </a>
-      <button id="theme-btn" class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="count" id="count">0</div>
+  <div class="note label">Scheduling 1,400 jobs<br>onto the page</div>
+</div>
+<div class="cur" id="cur"></div><div class="cur-ring" id="ring"></div>
+
+<header class="topbar">
+  <a class="name" href="#top">Ajay Kumar</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#work">Work</a><a href="#service">Service</a><a href="#news">News</a><a href="#contact">Contact</a><a class="cv" href="assets/files/AjayKumar_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
 </header>
 
 <main id="top">
-
-<!-- ================= HERO ================= -->
-<section class="hero" aria-label="Introduction">
-  <div class="wrap">
-    <div class="terminal">
-      <div class="term-bar">
-        <i></i><i></i><i></i>
-        <span>ajay@portfolio: ~ — zsh</span>
-        <a class="skip" href="#about">skip to the page ↓</a>
+<section class="story" id="story" aria-label="Introduction">
+  <div class="stage">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="corner label">Computer scientist<br>University of Missouri · Siemens</div>
+    <div class="caption">
+      <div style="position:relative; flex:1 1 520px; min-height: 260px;">
+        <div class="scene on" data-i="0"><h1>Ajay Kumar makes <em>messy</em> computing calm.</h1><p>Move your cursor to stir the jobs. Scroll to schedule them.</p></div>
+        <div class="scene" data-i="1"><h2>Genomes on GPUs, <em>2×</em> faster.</h2><p>ML runtime prediction plus job-shop scheduling, compared with a greedy approach. ACM BCB 2025.</p></div>
+        <div class="scene" data-i="2"><h2>Same science, <em>74.7%</em> less energy.</h2><p>Brain-imaging pipelines on a CPU-GPU cluster versus a high-core CPU cluster. IEEE IISWC 2026.</p></div>
+        <div class="scene" data-i="3"><h2>1,508 genomes, <em>one</em> graph.</h2><p>About 4 billion RDF statements you can query with SPARQL. Frontiers in Big Data 2025.</p></div>
+        <div class="scene" data-i="4"><h2>And when AI is wrong, <em>catch it.</em></h2><p>Validation for agentic LLM pipelines at Siemens. A US provisional patent and an invention disclosure.</p></div>
       </div>
-      <div id="term-body" class="term-body">
-        <div id="term-live">
-          <div class="t-input-row">
-            <span class="t-prompt">ajay@portfolio<b>:~$</b></span>
-            <label class="sr-only" for="term-input">Type a command</label>
-            <input id="term-input" class="t-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
-          </div>
-          <div class="t-chips" aria-label="Quick commands">
-            <button type="button" data-cmd="help">help</button>
-            <button type="button" data-cmd="papers">papers</button>
-            <button type="button" data-cmd="projects">projects</button>
-            <button type="button" data-cmd="hire">hire</button>
-            <button type="button" data-cmd="contact">contact</button>
-          </div>
-        </div>
-      </div>
+      <div class="progress"><span class="label" id="chap">01 / 05</span><div class="bar"><i id="barfill"></i></div></div>
     </div>
-    <div class="identity">
-      <div>
-        <h1>Ajay Kumar, computer scientist</h1>
-        <p>Ph.D. candidate in computer science at the University of Missouri, expected Spring 2027. Research intern at Siemens Technology. Open to Applied Scientist and ML Engineer roles in 2027.</p>
-      </div>
-      <div class="profile-links" aria-label="Profiles and CV">
+  </div>
+</section>
+
+
+<section class="block" id="about">
+  <div class="wrap">
+    <span class="label" style="color:var(--ink-2)">About</span>
+    <p class="big-text" id="manifesto" style="margin-top:22px">I am a computer scientist and Ph.D. candidate at the University of Missouri, expected Spring 2027, and a research intern at Siemens Technology. I find where scientific and AI workloads waste time, money and energy, then take the waste out. Before that I built DeepMap at the International Rice Research Institute and trained more than a hundred scientists.</p>
+    <div class="about-grid">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div class="facts reveal">
+          <div><b>5</b><span>peer-reviewed papers, 2 first-author</span></div>
+          <div><b>2</b><span>patent filings at Siemens</span></div>
+          <div><b>4.0</b><span>Ph.D. GPA</span></div>
+          <div><b>100+</b><span>scientists trained</span></div>
+          <div><b>3,000+</b><span>people on CoMo Events</span></div>
+          <div><b>1st</b><span>Claude Builder Club Hackathon</span></div>
+        </div>
+        <div class="reveal"><div class="profile-links" aria-label="Profiles and CV">
         <a class="plink" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/xenificity/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
         <a class="plink" rel="me noopener" target="_blank" href="https://github.com/xenificity"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
         <a class="plink" rel="me noopener" target="_blank" href="https://scholar.google.com/citations?user=lVXFrj0AAAAJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 4l10 5.5L12 15 2 9.5z"/><path d="M6.5 12.5V17c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.5"/></svg>Google Scholar</a>
         <a class="plink" rel="me noopener" target="_blank" href="https://orcid.org/0000-0002-9722-5649"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-3.919-3.722h-2.4z"/></svg>ORCID</a>
         <a class="plink primary" rel="noopener" target="_blank" href="assets/files/AjayKumar_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>CV (PDF)</a>
+      </div></div>
       </div>
+      <img class="reveal" src="assets/img/Ajay.png" alt="Ajay Kumar presenting at the University of Missouri" loading="lazy">
     </div>
-  </div>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<section id="about" class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2>About</h2>
-      <p>A computer scientist four years into a Ph.D. on making science run faster, with a recent stretch learning how LLM agents fail.</p>
-    </div>
-
-    <div class="bento">
-      <div class="card span-7 reveal">
-        <span class="label">Who I am</span>
-        <p class="about-lede">I make large scientific workloads run faster and cheaper, and I build the checks that tell you when an AI system is wrong.</p>
-        <p class="about-body">I am a computer scientist and Ph.D. candidate at the University of Missouri, working with Dr. Praveen Rao in the Scalable Data Science Lab. My thesis is about optimizing scientific workflows, mostly genomics and neuroimaging pipelines, on NSF cyberinfrastructure such as FABRIC and CloudLab. In practice that means multi-GPU scheduling, Slurm clusters, knowledge graphs over billions of statements, and a lot of benchmarking.</p>
-        <p class="about-body">Since July 2026 I have been a research intern at Siemens Technology in Princeton, working on validation for agentic LLM pipelines. Before the Ph.D. I spent two years in statistical genomics at the International Rice Research Institute, where I built DeepMap and trained more than a hundred scientists. I have also shipped three iOS apps of my own.</p>
-        <div class="chips">
-          <span>Ph.D. candidate, 4.0 GPA</span>
-          <span>Ph.D. expected Spring 2027</span>
-          <span>Vice President, ACM UPE Mizzou</span>
-        </div>
-      </div>
-
-      <figure class="card photo-card span-5 reveal">
-        <img src="assets/img/Ajay.png" alt="Ajay Kumar speaking at a University of Missouri lectern" width="768" height="1376" loading="lazy">
-        <figcaption>Presenting at the University of Missouri</figcaption>
-      </figure>
-
-      <div class="card blue span-4 reveal">
+    <div class="bento" style="margin-top:56px">
+      <div class="card blue span-6 reveal">
         <span class="label">Now</span>
         <p class="now-text">Validating agentic LLM pipelines at Siemens. Two invention disclosures, one provisional patent application, one paper under review at CAIN 2027.</p>
         <p class="now-foot">Ph.D. expected Spring 2027</p>
       </div>
-
-      <div class="card span-4 reveal">
-        <span class="label">By the numbers</span>
-        <div class="stats">
-          <div class="stat"><b>2×</b><span>speedup over greedy scheduling, GPU variant calling</span></div>
-          <div class="stat"><b>75<small>%</small></b><span>less energy on a CPU-GPU cluster, neuroimaging</span></div>
-          <div class="stat"><b>5</b><span>peer-reviewed papers, 2 as first author</span></div>
-          <div class="stat"><b>100<small>+</small></b><span>scientists trained in ML and genomics</span></div>
-        </div>
-      </div>
-
-      <div class="card yellow span-4 reveal">
+      <div class="card yellow span-6 reveal">
         <span class="label">Recognition</span>
         <ul class="awards-list">
           <li><span>FABRIC Travel Fellowship</span><b>$5,500</b></li>
@@ -194,7 +139,6 @@
           <li><span>Outstanding Ph.D. Student</span><b>Mizzou</b></li>
         </ul>
       </div>
-
       <div class="card span-8 reveal">
         <span class="label">Stack</span>
         <div class="stack-group">
@@ -210,7 +154,6 @@
           <div class="stack"><span>Multi-GPU training &amp; inference</span><span>NVIDIA Parabricks</span><span>Slurm</span><span>Nextflow</span><span>Docker</span><span>Kubernetes</span><span>FABRIC</span><span>CloudLab</span><span>AWS</span><span>Azure</span><span>GCP</span><span>SwiftUI</span></div>
         </div>
       </div>
-
       <div class="card span-4 reveal">
         <span class="label">Certifications</span>
         <ul class="cert-list">
@@ -225,7 +168,12 @@
   </div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
+<div class="marquee" aria-hidden="true"><div>
+  <span>Distributed systems</span><em>*</em><span>LLM evaluation</span><em>*</em><span>GPU pipelines</span><em>*</em><span>Genomics</span><em>*</em><span>Neuroimaging</span><em>*</em><span>Knowledge graphs</span><em>*</em>
+  <span>Distributed systems</span><em>*</em><span>LLM evaluation</span><em>*</em><span>GPU pipelines</span><em>*</em><span>Genomics</span><em>*</em><span>Neuroimaging</span><em>*</em><span>Knowledge graphs</span><em>*</em>
+</div></div>
+
+
 <section id="experience" class="section">
   <div class="wrap">
     <div class="section-head reveal">
@@ -316,7 +264,6 @@
   </div>
 </section>
 
-<!-- ================= RESEARCH ================= -->
 <section id="research" class="section research">
   <div class="wrap">
     <div class="masthead reveal">
@@ -506,12 +453,25 @@
   </div>
 </section>
 
-<!-- ================= PROJECTS ================= -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="work-head reveal"><h2>Selected<br>work</h2><span class="label" style="color:var(--ink-2)">2020 to now</span></div>
+    <div class="rows">
+      <a class="row reveal" href="https://doi.org/10.1109/IISWC71020.2026.00042" data-peek="Benchmark" data-color="#3B2F7A"><span class="n">01</span><div><h3>A benchmark for energy-efficient neuroimaging</h3><p>Six datasets, four FABRIC clusters, five metrics. First author.</p></div><span class="meta">IEEE IISWC 2026</span></a>
+      <a class="row reveal" href="#" data-peek="Siemens" data-color="#0F6A73"><span class="n">02</span><div><h3>Validating agentic LLM pipelines</h3><p>Eight kinds of silent failure found and checked. Patent pending, CAIN 2027 under review.</p></div><span class="meta">Siemens 2026</span></a>
+      <a class="row reveal" href="https://doi.org/10.1145/3768322.3769016" data-peek="2× faster" data-color="#B4462E"><span class="n">03</span><div><h3>GPU variant calling on human genomes</h3><p>ML runtime prediction and job-shop scheduling. First author.</p></div><span class="meta">ACM BCB 2025</span></a>
+      <a class="row reveal" href="https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2024.1466391/full" data-peek="VariantKG" data-color="#2E5A3A"><span class="n">04</span><div><h3>VariantKG</h3><p>Human genomes as a knowledge graph with graph ML on top.</p></div><span class="meta">Frontiers 2025</span></a>
+      <a class="row reveal" href="https://comoevent.com" data-peek="CoMo Events" data-color="#C47A12"><span class="n">05</span><div><h3>CoMo Events</h3><p>Every public event in Columbia on one map. Built on weekends, featured by KOMU 8.</p></div><span class="meta">App 2026</span></a>
+      <a class="row reveal" href="https://github.com/xenificity/equine-lameness-predictor" data-peek="1st place" data-img="assets/img/hack.jpeg"><span class="n">06</span><div><h3>Claude Builder Club Hackathon</h3><p>A clinical prototype with Dr. Kevin Keegan. First place.</p></div><span class="meta">Hackathon 2026</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="projects" class="section">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
-        <h2>Projects</h2>
+        <h2>All projects</h2>
         <p style="margin-top:10px">Research software, platforms in production, and apps I built because I wanted them to exist.</p>
       </div>
       <div class="filters" data-filter-group=".proj">
@@ -615,7 +575,6 @@
   </div>
 </section>
 
-<!-- ================= TEACHING ================= -->
 <section id="teaching" class="section">
   <div class="wrap">
     <div class="section-head reveal">
@@ -646,7 +605,6 @@
   </div>
 </section>
 
-<!-- ================= SERVICE ================= -->
 <section id="service" class="section">
   <div class="wrap">
     <div class="section-head reveal">
@@ -686,7 +644,6 @@
   </div>
 </section>
 
-<!-- ================= NEWS ================= -->
 <section id="news" class="section">
   <div class="wrap">
     <div class="section-head reveal">
@@ -739,7 +696,6 @@
   </div>
 </section>
 
-<!-- ================= TESTIMONIALS ================= -->
 <section id="colleagues" class="section">
   <div class="wrap">
     <div class="section-head reveal">
@@ -780,34 +736,31 @@
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
-<section id="contact" class="section">
+<section class="block contact" id="contact">
   <div class="wrap">
-    <div class="section-head reveal">
-      <h2>Contact</h2>
-      <p>Hiring for 2027, or want to collaborate on a paper? Write to me.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="card ink reveal">
-        <span class="label">Email</span>
+    <span class="label" style="color:#A9A3B7">Open to Applied Scientist and ML Engineer roles in 2027</span>
+    <h2 style="margin-top:22px">Let's<br><em>talk.</em></h2>
+    <div class="contact-cols">
+      <div class="contact-info">
         <p class="contact-big"><a href="mailto:ajay.ducs@gmail.com">ajay.ducs@gmail.com</a></p>
-        <ul class="contact-list" style="color:inherit">
+        <ul class="contact-list">
           <li><b>Academic</b> · <a href="mailto:ajay.kumar@missouri.edu">ajay.kumar@missouri.edu</a></li>
           <li><b>Phone</b> · <a href="tel:+15738015748">+1 573 801 5748</a></li>
           <li><b>Where</b> · Columbia, Missouri and Princeton, New Jersey</li>
           <li><b>Meet</b> · <a href="https://calendly.com/ajay-ducs/30min" target="_blank" rel="noopener">book 30 minutes on Calendly</a></li>
         </ul>
-        <div class="socials" style="margin-top:auto">
-          <a href="https://www.linkedin.com/in/xenificity/" target="_blank" rel="noopener" style="border-color:rgba(255,255,255,.3)">LinkedIn</a>
-          <a href="https://github.com/xenificity" target="_blank" rel="noopener" style="border-color:rgba(255,255,255,.3)">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=lVXFrj0AAAAJ" target="_blank" rel="noopener" style="border-color:rgba(255,255,255,.3)">Scholar</a>
-          <a href="https://orcid.org/0000-0002-9722-5649" target="_blank" rel="noopener" style="border-color:rgba(255,255,255,.3)">ORCID</a>
-          <a href="https://x.com/xenificity" target="_blank" rel="noopener" style="border-color:rgba(255,255,255,.3)">X</a>
-          <a href="assets/files/AjayKumar_CV.pdf" target="_blank" rel="noopener" style="border-color:rgba(255,255,255,.3)">CV (PDF)</a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/xenificity/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/xenificity" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=lVXFrj0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-9722-5649" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://x.com/xenificity" target="_blank" rel="noopener">X</a>
+          <a href="assets/files/AjayKumar_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         </div>
+        <a class="magnet" id="magnet" href="mailto:ajay.ducs@gmail.com">Email me</a>
       </div>
-      <div class="card reveal">
-        <span class="label">Send a message</span>
+      <div class="contact-form">
+        <span class="label" style="color:#A9A3B7">Send a message</span>
         <form id="contact-form" class="form" action="https://formspree.io/f/mbggqgyk" method="post" data-to="ajay.ducs@gmail.com">
           <label>Name<input name="name" type="text" required autocomplete="name"></label>
           <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -821,20 +774,14 @@
         </form>
       </div>
     </div>
+    <div class="foot"><span>© 2026 Ajay Kumar, computer scientist · Columbia, Missouri</span><span class="visits"><img src="https://hits.sh/ajay-kumar.com.svg?view=total&style=flat&label=visitors&color=2545e8&labelColor=15161a" alt="Visitor count" width="88" height="20" loading="eager" decoding="async"></span><span id="clock">Columbia, MO</span></div>
   </div>
 </section>
-
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Ajay Kumar, computer scientist · Columbia, Missouri</span>
-    <span class="visits"><img src="https://hits.sh/ajay-kumar.com.svg?view=total&style=flat&label=visitors&color=2545e8&labelColor=15161a" alt="Visitor count" width="88" height="20" loading="eager" decoding="async"></span>
-    <span><a href="#top">Back to top ↑</a></span>
-  </div>
-</footer>
+<div class="peek" id="peek"><div class="tile" id="peekTile"></div></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-<script src="assets/js/site.js?v=2026-11-28" defer></script>
+<script src="assets/js/site.js?v=2026-11-28-v3" defer></script>
 </body>
 </html>

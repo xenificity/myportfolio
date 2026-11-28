@@ -1,53 +1,193 @@
-/* ajay-kumar.com — site behaviour. Vanilla JS, no build step. */
-(function () {
+/* ajay-kumar.com — site behaviour (v3). Vanilla JS, no build step. */
+(() => {
   "use strict";
-
-  const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- theme ---------- */
-  const root = document.documentElement;
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark" || saved === "light") root.dataset.theme = saved;
-  } catch (e) {}
-  $("#theme-btn").addEventListener("click", () => {
-    const dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-  });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = reduce;
+  const touch = matchMedia("(hover: none)").matches;
+  const $ = (s, el) => (el || document).querySelector(s);
 
-  /* ---------- nav ---------- */
-  const nav = $(".nav");
-  const links = $("#nav-links");
-  $("#nav-toggle").addEventListener("click", () => {
-    const open = links.classList.toggle("open");
-    $("#nav-toggle").setAttribute("aria-expanded", String(open));
-  });
-  links.addEventListener("click", (e) => { if (e.target.tagName === "A") links.classList.remove("open"); });
-  const sections = $$("main section[id]");
-  const navAnchors = $$("#nav-links a");
-  const onScroll = () => {
-    nav.classList.toggle("scrolled", window.scrollY > 8);
-    let current = "";
-    for (const s of sections) if (s.getBoundingClientRect().top <= 120) current = s.id;
-    navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+  if (touch) document.querySelector('.scene[data-i="0"] p').textContent = "Scroll to watch the jobs get scheduled.";
+
+  /* ---------- preloader ---------- */
+  const loader = $("#loader"), count = $("#count");
+  let n = 0;
+  const tick = () => {
+    n = Math.min(100, n + Math.ceil((100 - n) / 9));
+    count.textContent = n;
+    if (n < 100) setTimeout(tick, reduce ? 0 : 45); else setTimeout(() => loader.classList.add("done"), 250);
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  tick();
 
-  /* ---------- reveal on scroll ---------- */
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    $$(".reveal").forEach((el) => io.observe(el));
-  } else {
-    $$(".reveal").forEach((el) => el.classList.add("in"));
+  /* ---------- cursor ---------- */
+  const cur = $("#cur"), ring = $("#ring");
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+  document.querySelectorAll("a, button").forEach((el) => {
+    el.addEventListener("pointerenter", () => ring.classList.add("big"));
+    el.addEventListener("pointerleave", () => ring.classList.remove("big"));
+  });
+
+  /* ---------- particle field ---------- */
+  const cv = $("#field"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, DPR = Math.min(2, devicePixelRatio || 1);
+  const N = touch || innerWidth < 700 ? 700 : 1400;
+  const P = [];
+  for (let i = 0; i < N; i++) P.push({ x: Math.random(), y: Math.random(), hx: Math.random(), hy: Math.random(), vx: 0, vy: 0, s: Math.random(), bad: Math.random() < 0.025 });
+
+  // graph nodes for scene 3
+  const nodes = [];
+  for (let k = 0; k < 26; k++) {
+    const a = k * 2.399963, r = 0.08 + 0.33 * Math.sqrt(k / 26);
+    nodes.push({ x: 0.62 + r * Math.cos(a) * 0.85, y: 0.42 + r * Math.sin(a) });
   }
+  const edges = [];
+  nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && Math.hypot(a.x - b.x, (a.y - b.y)) < 0.17) edges.push([i, j]); }));
+
+  const lanes = 6;
+  const targets = (scene, p, i, t) => {
+    switch (scene) {
+      case 0: { // chaos, gentle drift
+        return [p.hx + 0.03 * Math.sin(t * 0.0004 + i), p.hy + 0.03 * Math.cos(t * 0.0005 + i * 1.3)];
+      }
+      case 1: { // GPU lanes, moving right
+        const lane = i % lanes;
+        const x = ((p.s + t * 0.00006 * (1 + lane % 2)) % 1);
+        return [0.08 + x * 0.88, 0.2 + lane * (0.5 / (lanes - 1))];
+      }
+      case 2: { // two bars: 1.0 and 0.25
+        const left = i < N * 0.8;
+        const k = left ? i : i - Math.floor(N * 0.8);
+        const cols = 22, col = k % cols, row = Math.floor(k / cols);
+        const rows = left ? Math.ceil(N * 0.8 / cols) : Math.ceil(N * 0.2 / cols);
+        const x0 = left ? 0.40 : 0.70;
+        return [x0 + col * 0.0095, 0.74 - (row / rows) * (left ? 0.58 : 0.145)];
+      }
+      case 3: { // knowledge graph
+        const nd = nodes[i % nodes.length];
+        const a = p.s * 6.283 + t * 0.0003, r = 0.006 + 0.028 * ((i * 7919) % 97) / 97;
+        return [nd.x + r * Math.cos(a), nd.y + r * Math.sin(a) * 1.4];
+      }
+      case 4: { // tidy grid, bad ones caught in a box
+        if (p.bad) { const b = i % 30; return [0.83 + (b % 6) * 0.016, 0.22 + Math.floor(b / 6) * 0.03]; }
+        const cols = Math.ceil(Math.sqrt(N * 1.6)), c = i % cols, r = Math.floor(i / cols);
+        return [0.30 + c * (0.44 / cols), 0.16 + r * (0.5 / Math.ceil(N / cols))];
+      }
+    }
+    return [p.hx, p.hy];
+  };
+
+  const resize = () => {
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  };
+  addEventListener("resize", resize); resize();
+
+  const story = $("#story"), scenes = [...document.querySelectorAll(".scene")], chap = $("#chap"), barfill = $("#barfill");
+  let prog = 0, sceneOn = 0;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const frame = (t) => {
+    // cursor ring easing
+    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+
+    // story progress 0..4
+    const r = story.getBoundingClientRect();
+    const total = story.offsetHeight - innerHeight;
+    prog = Math.max(0, Math.min(4, (-r.top / total) * 4.6));
+    const a = Math.floor(prog), b = Math.min(4, a + 1), f = ease(Math.max(0, Math.min(1, (prog - a) * 1.25)));
+    const idx = Math.min(4, Math.round(prog));
+    if (idx !== sceneOn) { scenes.forEach((s, i) => s.classList.toggle("on", i === idx)); sceneOn = idx; chap.textContent = `0${idx + 1} / 05`; }
+    barfill.style.transform = `scaleX(${prog / 4})`;
+
+    ctx.clearRect(0, 0, W, H);
+    const cxp = mx / W, cyp = my / H;
+
+    if (sceneOn === 3 || (a === 2 && f > 0.6) || (a === 3 && f < 0.4)) {
+      const k = sceneOn === 3 ? 1 : 0.5;
+      ctx.strokeStyle = `rgba(23,20,31,${0.12 * k})`; ctx.lineWidth = 1;
+      ctx.beginPath();
+      edges.forEach(([i, j]) => { ctx.moveTo(nodes[i].x * W, nodes[i].y * H); ctx.lineTo(nodes[j].x * W, nodes[j].y * H); });
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < N; i++) {
+      const p = P[i];
+      const [ax, ay] = targets(a, p, i, t), [bx, by] = targets(b, p, i, t);
+      let tx = ax + (bx - ax) * f, ty = ay + (by - ay) * f;
+      // stir with the cursor
+      const dx = p.x - cxp, dy = (p.y - cyp) * (H / W), d2 = dx * dx + dy * dy;
+      if (d2 < 0.012 && !touch) { const push = (0.012 - d2) * 2.2; p.vx += dx * push; p.vy += dy * push * (W / H); }
+      p.vx += (tx - p.x) * 0.045; p.vy += (ty - p.y) * 0.045;
+      p.vx *= 0.82; p.vy *= 0.82;
+      p.x += reduce ? (tx - p.x) : p.vx; p.y += reduce ? (ty - p.y) : p.vy;
+
+      const showBad = p.bad && prog > 3.4;
+      const dim = a === 2 || b === 2 ? (i >= N * 0.8 ? 1 : 0.55 + 0.45 * (1 - (a === 2 ? (b === 2 ? 1 : 1 - f) : f))) : 1;
+      ctx.fillStyle = showBad ? "#FF5A3C" : `rgba(23,20,31,${0.78 * dim})`;
+      const size = showBad ? 3.2 : 1.6 + p.s * 1.2;
+      ctx.fillRect(p.x * W - size / 2, p.y * H - size / 2, size, size);
+    }
+    if (sceneOn === 2) {
+      ctx.fillStyle = "#5D5869"; ctx.font = "13px Instrument Sans, sans-serif";
+      ctx.fillText("High-core CPU cluster · 1.00", 0.40 * W, 0.775 * H);
+      ctx.fillStyle = "#FF5A3C";
+      ctx.fillText("CPU-GPU cluster · 0.25", 0.70 * W, 0.775 * H);
+    }
+    if (prog > 3.4) {
+      ctx.strokeStyle = "#FF5A3C"; ctx.lineWidth = 1.2;
+      ctx.strokeRect(0.825 * W, 0.205 * H, 0.105 * W, 0.17 * H);
+      ctx.fillStyle = "#FF5A3C"; ctx.font = "12px Instrument Sans, sans-serif";
+      ctx.fillText("CAUGHT", 0.825 * W, 0.195 * H);
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  /* ---------- word-by-word manifesto ---------- */
+  const man = $("#manifesto");
+  man.innerHTML = man.textContent.split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
+  const words = [...man.querySelectorAll(".w")];
+  const lightWords = () => {
+    const r = man.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+    const lit = Math.floor(p * words.length);
+    words.forEach((w, i) => w.classList.toggle("lit", reduce || i < lit));
+  };
+  addEventListener("scroll", lightWords, { passive: true }); lightWords();
+
+  /* ---------- reveals ---------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  /* ---------- hover peek on work rows ---------- */
+  const peek = $("#peek"), tile = $("#peekTile");
+  let px = 0, py = 0;
+  document.querySelectorAll(".row").forEach((row) => {
+    row.addEventListener("pointerenter", () => {
+      tile.textContent = row.dataset.peek;
+      tile.style.background = row.dataset.img ? `center/cover url(${row.dataset.img})` : row.dataset.color;
+      peek.classList.add("on");
+    });
+    row.addEventListener("pointerleave", () => peek.classList.remove("on"));
+  });
+  const followPeek = () => { px += (mx + 170 - px) * 0.14; py += (my - py) * 0.14; peek.style.left = px + "px"; peek.style.top = py + "px"; requestAnimationFrame(followPeek); };
+  followPeek();
+
+  /* ---------- magnetic button ---------- */
+  const mag = $("#magnet");
+  mag.addEventListener("pointermove", (e) => {
+    const r = mag.getBoundingClientRect();
+    mag.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.35}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+  });
+  mag.addEventListener("pointerleave", () => { mag.style.transform = ""; });
+
+  /* ---------- local time ---------- */
+  const clock = $("#clock");
+  const setClock = () => { clock.textContent = "Columbia, MO · " + new Date().toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }); };
+  setClock(); setInterval(setClock, 30000);
 
   /* ---------- filters (projects + publications) ---------- */
   $$("[data-filter-group]").forEach((group) => {
@@ -113,197 +253,4 @@
     });
   }
 
-  /* ---------- terminal ---------- */
-  const body = $("#term-body");
-  const input = $("#term-input");
-  if (!body || !input) return;
-
-  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const out = (html, cls) => {
-    const d = document.createElement("div");
-    d.className = "t-out" + (cls ? " " + cls : "");
-    d.innerHTML = html;
-    body.insertBefore(d, $("#term-live"));
-    body.scrollTop = body.scrollHeight;
-    return d;
-  };
-  const promptLine = (cmd) => {
-    const d = document.createElement("div");
-    d.className = "t-line";
-    d.innerHTML = `<span class="t-prompt">ajay@portfolio<b>:~$</b></span> ${esc(cmd)}`;
-    body.insertBefore(d, $("#term-live"));
-    return d;
-  };
-
-  const kv = (pairs) => `<dl class="t-kv">${pairs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
-  const link = (href, text) => `<a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
-
-  const COMMANDS = {
-    help: () => `<span class="t-dim"># things you can type</span>\n` + kv([
-      ["about", "who I am, in four lines"],
-      ["now", "what I am working on this month"],
-      ["papers", "publications, newest first"],
-      ["projects", "selected projects and apps"],
-      ["skills", "the stack I actually use"],
-      ["teaching", "courses and workshops"],
-      ["awards", "fellowships and prizes"],
-      ["news", "press and recent updates"],
-      ["patents", "patent filings from Siemens"],
-      ["service", "peer review, committees, judging"],
-      ["contact", "email, calendar, socials"],
-      ["hire", "what I am looking for"],
-      ["cv", "download the PDF"],
-      ["clear", "wipe the screen"],
-    ]),
-    about: () => `Ajay Kumar. Computer scientist and Ph.D. candidate at the University of Missouri (4.0 GPA), expected Spring 2027.
-I make large scientific workloads run faster and cheaper on clusters, and I build evaluation systems that tell you when an LLM pipeline is wrong.
-Currently a research intern at Siemens Technology in Princeton, NJ.
-Before the Ph.D.: statistical genomics at the International Rice Research Institute, where I trained 100+ scientists.`,
-    now: () => kv([
-      ["siemens", "validation for agentic LLM pipelines · 2 invention disclosures · 1 provisional patent · paper under review at CAIN 2027"],
-      ["thesis", "optimizing scientific workflows on NSF cyberinfrastructure (FABRIC, CloudLab) · expected Spring 2027"],
-      ["latest", "joined the CGO 2027 Artifact Evaluation Committee · presented at IEEE IISWC 2026 in Boulder"],
-      ["seeking", "Applied Scientist · Research Scientist · ML Engineer roles, starting 2027"],
-    ]),
-    papers: () => [
-      ["2026", "A benchmark for cost and energy-efficient neuroimaging workflows", "IEEE IISWC", "first author"],
-      ["2026", "Validating a production LLM-to-knowledge-graph pipeline (Siemens)", "CAIN 2027", "under review"],
-      ["2025", "GPU-enabled variant calling on human genomes", "ACM BCB Companion", "first author"],
-      ["2025", "VariantKG: knowledge graphs + graph ML over 650 GB of variants", "Frontiers in Big Data", ""],
-      ["2024", "Democratizing variant calling on commodity clusters", "ACM CIKM demo", ""],
-      ["2024", "Et-GWAS: rare variants in the 3,000 rice genome", "Life Science Alliance", ""],
-      ["2023", "DeepMap: four-line deep learning for crop breeding", "bioRxiv preprint", "first author"],
-    ].map(([y, t, v, n]) => `<span class="t-amber">${y}</span>  ${t}  <span class="t-dim">· ${v}${n ? " · " + n : ""}</span>`).join("\n")
-      + `\n\n${link("#research", "→ full list with abstracts")}`,
-    projects: () => kv([
-      ["deepneurobench", "benchmark for neuroimaging pipelines on commodity clusters (IEEE IISWC 2026)"],
-      ["gpu-gaf", "GPU variant calling, 2× speedup over greedy scheduling"],
-      ["variantkg", "1,508 genomes → about 4 billion RDF statements, queryable with SPARQL"],
-      ["g2pdeep-v2", "multi-omics prediction platform used by about 120 researchers"],
-      ["lameness-predictor", "1st place, Claude Builder Club Hackathon · built with Dr. Kevin Keegan"],
-      ["como-events", "every public event in Columbia, MO · 3,000+ web users · featured by KOMU 8"],
-      ["ios-apps", "Operation Fit and StackDrop, both on the App Store"],
-    ]) + `\n${link("#projects", "→ all projects")}`,
-    skills: () => kv([
-      ["llms", "fine-tuning, RAG, agentic pipelines, evaluation and validation, Hugging Face"],
-      ["ml", "PyTorch, TensorFlow/Keras, scikit-learn, graph ML"],
-      ["systems", "Slurm, Docker, Kubernetes, FABRIC, CloudLab, AWS, multi-GPU training/inference"],
-      ["data", "Python, SQL, R, Spark, Pandas, RDF/SPARQL, knowledge graphs"],
-      ["also", "SwiftUI (three iOS apps), Django/Flask, Nextflow"],
-    ]),
-    teaching: () => kv([
-      ["CS 4080", "Parallel Programming for HPC"],
-      ["CS 3910", "Advanced Cybersecurity"],
-      ["CMP_SC 1300", "Computing with Data in Python"],
-      ["CS/ECE 4001", "Integrated Cyberinfrastructure"],
-      ["award", "Outstanding Teaching Assistant, Department of EECS, 2026"],
-      ["workshops", "100+ scientists trained at IRRI · co-organizer and instructor, NSF workshop, 2026"],
-    ]),
-    awards: () => kv([
-      ["$5,500", "FABRIC competitive travel fellowship"],
-      ["$2,500", "UPE Executive Council Award"]
-      , ["$2,000", "KNIT9 / MERIF travel award"],
-      ["$1,500", "IEEE IISWC 2026 travel award"],
-      ["$500", "UPE Outstanding Chapter Award, to the Missouri chapter"],
-      ["1st place", "Claude Builder Club Hackathon, Mizzou"],
-      ["awards", "Outstanding Teaching Assistant · Outstanding Ph.D. Student"],
-    ]),
-    service: () => kv([
-      ["committee", "ACM/IEEE CGO 2027 Artifact Evaluation Committee"],
-      ["reviewer", "AMIA 2024 (24 reviews), NeurIPS ethics review, ACM ICMR, Frontiers journals"],
-      ["sub-reviewer", "IEEE MDM, ACM/IEEE JCDL, ICWE, IEEE BIBM"],
-      ["judge", "Mizzou Engineering HS Research Competition, Show Me Research Week, TigerX Hackathon"],
-      ["leadership", "Vice President, Upsilon Pi Epsilon, Mizzou chapter"],
-    ]) + `\n${link("#service", "→ full list")}`,
-    patents: () => kv([
-      ["Oct 2026", "US provisional patent application: self-improving validation of multi-stage generative pipelines"],
-      ["Sep 2026", "Invention disclosure: verifying measurement conventions in knowledge extracted by generative models"],
-      ["assignee", "Siemens · co-inventor"],
-    ]),
-    news: () => `<span class="t-amber">Nov 2026</span>  KOMU 8: "Mizzou graduate students launch app to map events in Columbia"\n<span class="t-amber">Feb 2026</span>  Mizzou Engineering: "Computer science students take on neuroscience"\n<span class="t-amber">Jan 2025</span>  Mizzou Engineering: "Increasing access to cybertraining technology"\n\n${link("#news", "→ press and updates")}`,
-    contact: () => kv([
-      ["email", link("mailto:ajay.ducs@gmail.com", "ajay.ducs@gmail.com")],
-      ["academic", link("mailto:ajay.kumar@missouri.edu", "ajay.kumar@missouri.edu")],
-      ["calendar", link("https://calendly.com/ajay-ducs/30min", "calendly.com/ajay-ducs/30min")],
-      ["linkedin", link("https://www.linkedin.com/in/xenificity/", "linkedin.com/in/xenificity")],
-      ["github", link("https://github.com/xenificity", "github.com/xenificity")],
-      ["orcid", link("https://orcid.org/0000-0002-9722-5649", "0000-0002-9722-5649")],
-      ["scholar", link("https://scholar.google.com/citations?user=lVXFrj0AAAAJ", "Google Scholar")],
-    ]),
-    hire: () => `I am looking for <span class="t-green">Applied Scientist, Research Scientist and ML Engineer</span> roles in 2027. My Ph.D. is expected Spring 2027.
-Strongest fit: LLM evaluation and validation, agentic systems, distributed ML infrastructure, scientific computing.
-Open to on-site, hybrid or remote roles in the US.
-\n${link("#contact", "→ get in touch")}  ·  ${link("assets/files/AjayKumar_CV.pdf", "→ CV (PDF)")}`,
-    cv: () => { window.open("assets/files/AjayKumar_CV.pdf", "_blank"); return `Opening ${link("assets/files/AjayKumar_CV.pdf", "AjayKumar_CV.pdf")}…`; },
-    whoami: () => "ajay — Ph.D. candidate, builder, occasional podcast host",
-    pwd: () => "/home/ajay/portfolio",
-    ls: () => `about/  research/  patents/  projects/  teaching/  service/  news/  contact/  <span class="t-green">AjayKumar_CV.pdf</span>`,
-    date: () => new Date().toString(),
-    sudo: () => `<span class="t-amber">ajay is not in the sudoers file. This incident will be reported.</span> (Just kidding. Try <b>hire</b>.)`,
-    clear: () => { $$(".t-out, .t-line", body).forEach((n) => n.remove()); return null; },
-  };
-  COMMANDS.publications = COMMANDS.papers;
-  COMMANDS.work = COMMANDS.projects;
-  COMMANDS.email = COMMANDS.contact;
-  COMMANDS.resume = COMMANDS.cv;
-  COMMANDS["?"] = COMMANDS.help;
-
-  const history = []; let hIdx = -1;
-  const run = (raw) => {
-    const cmd = raw.trim();
-    if (!cmd) return;
-    promptLine(cmd);
-    history.unshift(cmd); hIdx = -1;
-    const [name, ...rest] = cmd.toLowerCase().split(/\s+/);
-    if (name === "cd" || name === "open" || name === "goto") {
-      const sec = (rest[0] || "").replace(/^#|\/$/g, "");
-      const target = document.getElementById(sec);
-      if (target) { out(`→ ${sec}`); target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
-      else out(`<span class="t-amber">no such section: ${esc(sec)}</span>  (try: about, research, projects, teaching, service, news, contact)`);
-      return;
-    }
-    if (name === "echo") { out(esc(rest.join(" "))); return; }
-    const fn = COMMANDS[name];
-    if (fn) { const r = fn(rest); if (r != null) out(r); }
-    else out(`<span class="t-amber">command not found: ${esc(name)}</span>  — type <b>help</b>`);
-  };
-
-  // Typing animation for the intro, then hand over to the visitor.
-  const typeCmd = (cmd) => new Promise((res) => {
-    const line = promptLine("");
-    if (reduceMotion) { line.innerHTML = `<span class="t-prompt">ajay@portfolio<b>:~$</b></span> ${esc(cmd)}`; return res(); }
-    let i = 0;
-    const tick = () => {
-      line.innerHTML = `<span class="t-prompt">ajay@portfolio<b>:~$</b></span> ${esc(cmd.slice(0, i))}<span class="t-cursor"></span>`;
-      if (i++ < cmd.length) setTimeout(tick, 38 + Math.random() * 50);
-      else { line.innerHTML = `<span class="t-prompt">ajay@portfolio<b>:~$</b></span> ${esc(cmd)}`; setTimeout(res, 180); }
-    };
-    tick();
-  });
-  const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
-
-  (async () => {
-    $("#term-live").hidden = true;
-    await typeCmd("whoami");
-    out(`<div class="t-name">Ajay Kumar</div><div class="t-tag"># Ph.D. candidate · distributed systems × genomics × LLM evaluation · Siemens research intern</div>`);
-    await wait(300);
-    await typeCmd("cat now.md");
-    out(COMMANDS.now());
-    await wait(200);
-    out(`<span class="t-dim">type <b>help</b> to explore, or just scroll.</span>`, "t-hint");
-    $("#term-live").hidden = false;
-  })();
-
-  body.addEventListener("click", (e) => { if (!e.target.closest("a, button")) input.focus({ preventScroll: true }); });
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { run(input.value); input.value = ""; }
-    else if (e.key === "ArrowUp") { e.preventDefault(); if (history[hIdx + 1] != null) input.value = history[++hIdx]; }
-    else if (e.key === "ArrowDown") { e.preventDefault(); hIdx = Math.max(-1, hIdx - 1); input.value = hIdx === -1 ? "" : history[hIdx]; }
-    else if (e.key === "Tab") {
-      e.preventDefault();
-      const m = Object.keys(COMMANDS).filter((k) => k.startsWith(input.value.toLowerCase()));
-      if (m.length === 1) input.value = m[0];
-    } else if (e.key === "l" && e.ctrlKey) { e.preventDefault(); COMMANDS.clear(); }
-  });
-  $$(".t-chips button").forEach((b) => b.addEventListener("click", () => { run(b.dataset.cmd); input.focus({ preventScroll: true }); }));
 })();
